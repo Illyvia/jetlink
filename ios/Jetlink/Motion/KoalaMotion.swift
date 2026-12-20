@@ -37,7 +37,8 @@ final class KoalaMotion: ObservableObject {
   }
 
   private func apply() {
-    let endpoint = enabled && active
+    let endpoint =
+      enabled && active
       ? ReceiverEndpoint(transport: .usb, host: "", port: "", pairingKey: MotionPairingKey.load())
       : nil
     if enabled && active && endpoint == nil {

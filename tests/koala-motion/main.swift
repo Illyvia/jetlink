@@ -5,14 +5,18 @@ let packet = MotionPacket(hexKey: String(repeating: "ab", count: 32))!
 let encoder = JSONEncoder()
 let session = UUID(uuidString: "12345678-1234-1234-1234-123456789abc")!
 let challenge = UUID(uuidString: "87654321-4321-4321-4321-cba987654321")!
-let sample = WireSample(session: session, sensor: .accelerometer, sequence: 42,
-                        timestamp: 100.25, x: 0, y: -1, z: 0.125)
-let location = WireLocation(session: session, fix: PhoneLocationFix(
-  timestamp: 100.25, unixTimestampMillis: 1_800_000_000_000,
-  latitude: 37, longitude: -122, horizontalAccuracy: 3,
-  speed: 10, bearingDeg: 90, speedAccuracy: 0.5, bearingAccuracy: 2))
-let reply = ClockReply(session: session, challenge: challenge,
-                       phoneReceived: 100.26, phoneSent: 100.27)
+let sample = WireSample(
+  session: session, sensor: .accelerometer, sequence: 42,
+  timestamp: 100.25, x: 0, y: -1, z: 0.125)
+let location = WireLocation(
+  session: session,
+  fix: PhoneLocationFix(
+    timestamp: 100.25, unixTimestampMillis: 1_800_000_000_000,
+    latitude: 37, longitude: -122, horizontalAccuracy: 3,
+    speed: 10, bearingDeg: 90, speedAccuracy: 0.5, bearingAccuracy: 2))
+let reply = ClockReply(
+  session: session, challenge: challenge,
+  phoneReceived: 100.26, phoneSent: 100.27)
 func frame<T: Encodable>(_ value: T) throws -> String {
   let data = try packet.seal(value, encoder: encoder)
   precondition(packet.open(data) != nil)

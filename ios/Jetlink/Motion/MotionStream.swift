@@ -30,7 +30,8 @@ struct ReceiverEndpoint: Equatable, Sendable {
       let host = host.trimmingCharacters(in: .whitespacesAndNewlines)
       let port = port.trimmingCharacters(in: .whitespacesAndNewlines)
       guard let address = IPv4Address(host), let number = UInt16(port), number > 0,
-            let endpointPort = NWEndpoint.Port(rawValue: number) else { return nil }
+        let endpointPort = NWEndpoint.Port(rawValue: number)
+      else { return nil }
       destination = .udp(address, endpointPort)
     }
   }
@@ -143,8 +144,9 @@ final class MotionStream: NSObject, ObservableObject, CLLocationManagerDelegate 
   nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
     MainActor.assumeIsolated {
       guard locationActive, let fix = locations.last,
-            CLLocationCoordinate2DIsValid(fix.coordinate),
-            fix.horizontalAccuracy.isFinite, fix.horizontalAccuracy > 0 else { return }
+        CLLocationCoordinate2DIsValid(fix.coordinate),
+        fix.horizontalAccuracy.isFinite, fix.horizontalAccuracy > 0
+      else { return }
       let age = -fix.timestamp.timeIntervalSinceNow
       guard age.isFinite, (0..<PhoneLocationFix.maxAge).contains(age) else { return }
       let timestamp = MotionStreamWorker.phoneTime() - age
@@ -152,13 +154,14 @@ final class MotionStream: NSObject, ObservableObject, CLLocationManagerDelegate 
       lastFixTime = timestamp
       let speed = fix.speed.isFinite && fix.speed >= 0 ? fix.speed : nil
       let course = fix.course.isFinite && (0..<360).contains(fix.course) ? fix.course : nil
-      worker.enqueueLocation(PhoneLocationFix(
-        timestamp: timestamp, unixTimestampMillis: Int64(fix.timestamp.timeIntervalSince1970 * 1_000),
-        latitude: fix.coordinate.latitude, longitude: fix.coordinate.longitude,
-        horizontalAccuracy: fix.horizontalAccuracy, speed: speed, bearingDeg: course,
-        speedAccuracy: speed != nil && fix.speedAccuracy.isFinite && fix.speedAccuracy >= 0 ? fix.speedAccuracy : nil,
-        bearingAccuracy: course != nil && fix.courseAccuracy.isFinite && fix.courseAccuracy >= 0 ? fix.courseAccuracy : nil
-      ))
+      worker.enqueueLocation(
+        PhoneLocationFix(
+          timestamp: timestamp, unixTimestampMillis: Int64(fix.timestamp.timeIntervalSince1970 * 1_000),
+          latitude: fix.coordinate.latitude, longitude: fix.coordinate.longitude,
+          horizontalAccuracy: fix.horizontalAccuracy, speed: speed, bearingDeg: course,
+          speedAccuracy: speed != nil && fix.speedAccuracy.isFinite && fix.speedAccuracy >= 0 ? fix.speedAccuracy : nil,
+          bearingAccuracy: course != nil && fix.courseAccuracy.isFinite && fix.courseAccuracy >= 0 ? fix.courseAccuracy : nil
+        ))
       refreshLocationStatus()
     }
   }
@@ -379,8 +382,9 @@ private final class MotionStreamWorker: @unchecked Sendable {
         self.sensorFailed("Accelerometer", error)
       } else if let data {
         let acceleration = data.acceleration
-        self.send(.accelerometer, timestamp: data.timestamp,
-                  x: acceleration.x, y: acceleration.y, z: acceleration.z)
+        self.send(
+          .accelerometer, timestamp: data.timestamp,
+          x: acceleration.x, y: acceleration.y, z: acceleration.z)
       }
     }
     motion.startGyroUpdates(to: captureQueue) { [weak self] data, error in
@@ -389,8 +393,9 @@ private final class MotionStreamWorker: @unchecked Sendable {
         self.sensorFailed("Gyroscope", error)
       } else if let data {
         let rotation = data.rotationRate
-        self.send(.gyroscope, timestamp: data.timestamp,
-                  x: rotation.x, y: rotation.y, z: rotation.z)
+        self.send(
+          .gyroscope, timestamp: data.timestamp,
+          x: rotation.x, y: rotation.y, z: rotation.z)
       }
     }
     let timer = DispatchSource.makeTimerSource(queue: queue)
@@ -437,47 +442,55 @@ private final class MotionStreamWorker: @unchecked Sendable {
     case .gyroscope:
       sequence = gyroscope.record(timestamp: timestamp)
     }
-    let sample = WireSample(session: session, sensor: sensor, sequence: sequence,
-                            timestamp: timestamp, x: x, y: y, z: z)
+    let sample = WireSample(
+      session: session, sensor: sensor, sequence: sequence,
+      timestamp: timestamp, x: x, y: y, z: z)
     let maxPending = receiver?.destination == .usb ? 2 : 32
     guard pendingSends < maxPending, let connection, let id = connectionID, let packets,
-          let data = try? packets.seal(sample, encoder: encoder) else {
+      let data = try? packets.seal(sample, encoder: encoder)
+    else {
       drops += 1
       return
     }
     pendingSends += 1
-    connection.send(content: wireData(data), completion: .contentProcessed { [weak self] error in
-      guard let self, self.connectionID == id else { return }
-      self.pendingSends -= 1
-      if let error {
-        self.drops += 1
-        self.state.lastError = error.localizedDescription
-        if self.receiver?.destination == .usb { self.connectionLost() }
-      } else if self.captureID != nil, self.state.status != .sending {
-        self.state.status = .sending
-        self.publishState()
-      }
-      self.sendPendingLocation()
-    })
+    connection.send(
+      content: wireData(data),
+      completion: .contentProcessed { [weak self] error in
+        guard let self, self.connectionID == id else { return }
+        self.pendingSends -= 1
+        if let error {
+          self.drops += 1
+          self.state.lastError = error.localizedDescription
+          if self.receiver?.destination == .usb { self.connectionLost() }
+        } else if self.captureID != nil, self.state.status != .sending {
+          self.state.status = .sending
+          self.publishState()
+        }
+        self.sendPendingLocation()
+      })
   }
 
   private func sendPendingLocation() {
     // Keep one latest fix and let motion writes drain before sending it.
     guard acceptsLocation, pendingSends == 0, !locationInFlight,
-          let fix = pendingLocation, let packets, let connection, let id = connectionID else { return }
+      let fix = pendingLocation, let packets, let connection, let id = connectionID
+    else { return }
     pendingLocation = nil
     guard Self.phoneTime() - fix.timestamp < PhoneLocationFix.maxAge,
-          let data = try? packets.seal(WireLocation(session: session, fix: fix), encoder: encoder) else { return }
+      let data = try? packets.seal(WireLocation(session: session, fix: fix), encoder: encoder)
+    else { return }
     locationInFlight = true
-    connection.send(content: wireData(data), completion: .contentProcessed { [weak self] error in
-      guard let self, self.connectionID == id else { return }
-      self.locationInFlight = false
-      if let error {
-        self.state.lastError = error.localizedDescription
-        if self.receiver?.destination == .usb { self.connectionLost() }
-      }
-      self.sendPendingLocation()
-    })
+    connection.send(
+      content: wireData(data),
+      completion: .contentProcessed { [weak self] error in
+        guard let self, self.connectionID == id else { return }
+        self.locationInFlight = false
+        if let error {
+          self.state.lastError = error.localizedDescription
+          if self.receiver?.destination == .usb { self.connectionLost() }
+        }
+        self.sendPendingLocation()
+      })
   }
 
   static func phoneTime() -> TimeInterval {
@@ -532,10 +545,12 @@ private final class MotionStreamWorker: @unchecked Sendable {
 
   private func replyToProbe(_ data: Data, received: TimeInterval, on connection: NWConnection) {
     guard captureID != nil, let packets, let body = packets.open(data),
-          let probe = try? decoder.decode(ClockProbe.self, from: body),
-          probe.version == 2, probe.type == "clockProbe", probe.session == session else { return }
-    let reply = ClockReply(session: session, challenge: probe.challenge,
-                           phoneReceived: received, phoneSent: Self.phoneTime())
+      let probe = try? decoder.decode(ClockProbe.self, from: body),
+      probe.version == 2, probe.type == "clockProbe", probe.session == session
+    else { return }
+    let reply = ClockReply(
+      session: session, challenge: probe.challenge,
+      phoneReceived: received, phoneSent: Self.phoneTime())
     guard let data = try? packets.seal(reply, encoder: encoder) else { return }
     connection.send(content: wireData(data), completion: .contentProcessed { _ in })
     lastReceiverProbe = received

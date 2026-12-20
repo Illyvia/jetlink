@@ -68,7 +68,8 @@ struct MotionPacket {
     var bytes = Data()
     for index in stride(from: 0, to: hex.count, by: 2) {
       guard let high = digits.firstIndex(of: hex[index]),
-            let low = digits.firstIndex(of: hex[index + 1]) else { return nil }
+        let low = digits.firstIndex(of: hex[index + 1])
+      else { return nil }
       bytes.append(UInt8(high * 16 + low))
     }
     key = SymmetricKey(data: bytes)
@@ -90,6 +91,7 @@ struct MotionPacket {
   }
 }
 
+@MainActor
 enum MotionPairingKey {
   private static let query: [String: Any] = [
     kSecClass as String: kSecClassGenericPassword,
@@ -102,15 +104,17 @@ enum MotionPairingKey {
     attributes[kSecReturnData as String] = true
     var item: CFTypeRef?
     guard SecItemCopyMatching(attributes as CFDictionary, &item) == errSecSuccess,
-          let data = item as? Data else { return "" }
+      let data = item as? Data
+    else { return "" }
     return String(decoding: data, as: UTF8.self)
   }
 
   static func save(_ key: String) -> Bool {
-    let values = [
-      kSecValueData as String: Data(key.utf8),
-      kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
-    ] as [String: Any]
+    let values =
+      [
+        kSecValueData as String: Data(key.utf8),
+        kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
+      ] as [String: Any]
     let status = SecItemUpdate(query as CFDictionary, values as CFDictionary)
     if status == errSecSuccess { return true }
     guard status == errSecItemNotFound else { return false }
