@@ -14,15 +14,18 @@
 		21FA66960B064655822E91A9 /* USBSpeedGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307335BF2002E595A3A053AD /* USBSpeedGuide.swift */; };
 		343E2DEDC2FA6A0FA1C3CD9F /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA25A3A098F7C2EDFC752AA6 /* SettingsScreen.swift */; };
 		3621BC8C8E848D685FB21407 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BBD8FD990F83901290E13A3 /* RootView.swift */; };
+		4B134A49492C0F2CA352EDC9 /* KoalaMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C6319E4CC5A4CD96E4C4F6F /* KoalaMotion.swift */; };
 		4F73EECC86A909ED778A1FE6 /* NetworkInterfaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B61B41EBDB9F3F6A507D23F /* NetworkInterfaces.swift */; };
 		5AA1F48F85AC0413344622A8 /* StatusState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D19ACCFB7A9291A8C22640D5 /* StatusState.swift */; };
 		5B0ED2BA13F028709B8112E7 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43DBEE74070286C6D86FE93C /* AppModel.swift */; };
 		5B9AEE63E5A1029EBFC6A959 /* ConnectHelpScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3843B2EC9EF59B50A3E51E3 /* ConnectHelpScreen.swift */; };
+		65F2B6128DB2D7C9FB572C40 /* MotionStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC51C479FEE5BA612B8B980A /* MotionStream.swift */; };
 		704C60823F8F013189311EEF /* DeviceMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F37E4DCE1D8F75581B01BA63 /* DeviceMonitor.swift */; };
 		867D4BEC3B41AABE9BE09147 /* JetlinkPhoneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06BC10AE5D7D06DBE4A59332 /* JetlinkPhoneApp.swift */; };
 		89984B76F7548E2CC6D912A3 /* BenchmarkScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459618D24B415A21929758C5 /* BenchmarkScreen.swift */; };
 		94ED96F702D5DF67F92CDF54 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2195EBEDFD0F7923BA8F565A /* PrivacyInfo.xcprivacy */; };
 		A5E4E102CDE0D258167999C2 /* LocalNetworkAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0770C4D38956ECDB36EA481C /* LocalNetworkAccess.swift */; };
+		A6C05D075E022F3F0220429A /* WireSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3F95F125B4941DBEB8E6893 /* WireSample.swift */; };
 		AB2684B23066DDD9F23FD099 /* ModelsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D35A2D25446BA8901A1ACC8B /* ModelsScreen.swift */; };
 		ADFB4A5A28CCC9EF06EB05C0 /* PhoneServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8965401CE0D537AAE299392 /* PhoneServer.swift */; };
 		AFB4B73EAECBC56D4224DC6D /* ProcessorComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EE9E1E4218FD579D19000B6 /* ProcessorComparison.swift */; };
@@ -48,6 +51,7 @@
 		4460F447D4E35D304487C46F /* HeroCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroCard.swift; sourceTree = "<group>"; };
 		459618D24B415A21929758C5 /* BenchmarkScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BenchmarkScreen.swift; sourceTree = "<group>"; };
 		4B61B41EBDB9F3F6A507D23F /* NetworkInterfaces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkInterfaces.swift; sourceTree = "<group>"; };
+		5C6319E4CC5A4CD96E4C4F6F /* KoalaMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoalaMotion.swift; sourceTree = "<group>"; };
 		6054CA347A624AC4AB57AB2D /* StatusContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusContent.swift; sourceTree = "<group>"; };
 		6B71A2709AC0F259D4486CB6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		6EE9E1E4218FD579D19000B6 /* ProcessorComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessorComparison.swift; sourceTree = "<group>"; };
@@ -58,8 +62,10 @@
 		B61BCBBE9254A57B8F820C68 /* PhoneSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSettings.swift; sourceTree = "<group>"; };
 		C8ECBD9F702381594E2513CB /* Jetlink.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Jetlink.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA25A3A098F7C2EDFC752AA6 /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
+		CC51C479FEE5BA612B8B980A /* MotionStream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionStream.swift; sourceTree = "<group>"; };
 		D19ACCFB7A9291A8C22640D5 /* StatusState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusState.swift; sourceTree = "<group>"; };
 		D35A2D25446BA8901A1ACC8B /* ModelsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelsScreen.swift; sourceTree = "<group>"; };
+		D3F95F125B4941DBEB8E6893 /* WireSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WireSample.swift; sourceTree = "<group>"; };
 		E3843B2EC9EF59B50A3E51E3 /* ConnectHelpScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectHelpScreen.swift; sourceTree = "<group>"; };
 		F37E4DCE1D8F75581B01BA63 /* DeviceMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceMonitor.swift; sourceTree = "<group>"; };
 		F3F05DFEF6D33AC14D49161F /* JetlinkKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = JetlinkKit; path = ../JetlinkKit; sourceTree = SOURCE_ROOT; };
@@ -82,6 +88,16 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		06498DFC61CF57257C95283C /* Motion */ = {
+			isa = PBXGroup;
+			children = (
+				5C6319E4CC5A4CD96E4C4F6F /* KoalaMotion.swift */,
+				CC51C479FEE5BA612B8B980A /* MotionStream.swift */,
+				D3F95F125B4941DBEB8E6893 /* WireSample.swift */,
+			);
+			path = Motion;
+			sourceTree = "<group>";
+		};
 		1FB9B01B434543FFF6A4FE15 /* Status */ = {
 			isa = PBXGroup;
 			children = (
@@ -185,6 +201,7 @@
 			children = (
 				7393D26A9B37A0C76E7CDB79 /* App */,
 				E962B40168AA522B65408296 /* Device */,
+				06498DFC61CF57257C95283C /* Motion */,
 				64A5232FA9A305BC09B88309 /* Server */,
 				7FDBA8385B1CDAAE7E427846 /* Views */,
 			);
@@ -323,9 +340,11 @@
 				704C60823F8F013189311EEF /* DeviceMonitor.swift in Sources */,
 				E5DB00B5FA009F7E3B0BAB9D /* HeroCard.swift in Sources */,
 				867D4BEC3B41AABE9BE09147 /* JetlinkPhoneApp.swift in Sources */,
+				4B134A49492C0F2CA352EDC9 /* KoalaMotion.swift in Sources */,
 				A5E4E102CDE0D258167999C2 /* LocalNetworkAccess.swift in Sources */,
 				0272E33923343CB072D9273B /* LogsScreen.swift in Sources */,
 				AB2684B23066DDD9F23FD099 /* ModelsScreen.swift in Sources */,
+				65F2B6128DB2D7C9FB572C40 /* MotionStream.swift in Sources */,
 				4F73EECC86A909ED778A1FE6 /* NetworkInterfaces.swift in Sources */,
 				ADFB4A5A28CCC9EF06EB05C0 /* PhoneServer.swift in Sources */,
 				E1F9CD7E83F269C2600CF610 /* PhoneSettings.swift in Sources */,
@@ -336,6 +355,7 @@
 				1D0A668C1539B8689D46AE98 /* StatusScreen.swift in Sources */,
 				5AA1F48F85AC0413344622A8 /* StatusState.swift in Sources */,
 				21FA66960B064655822E91A9 /* USBSpeedGuide.swift in Sources */,
+				A6C05D075E022F3F0220429A /* WireSample.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
