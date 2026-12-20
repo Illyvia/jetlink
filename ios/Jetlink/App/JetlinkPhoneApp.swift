@@ -33,7 +33,10 @@ struct JetlinkPhoneApp: App {
           updateScreen()
         }
         .onChange(of: app.settings.keepScreenOn) { updateScreen() }
-        .onChange(of: app.motion.enabled) { updateScreen() }
+        .onReceive(app.motion.$enabled) { _ in
+          // Published emits before assignment; refresh on the next main turn.
+          DispatchQueue.main.async { updateScreen() }
+        }
         .onChange(of: app.drivingMode) { updateScreen() }
         .onChange(of: app.network.addresses) { app.retryCatalogIfEmpty() }
         .onChange(of: app.server.runState) { updateScreen() }
