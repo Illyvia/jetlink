@@ -12,10 +12,14 @@ struct JetlinkPhoneApp: App {
         .environment(app)
         .onAppear {
           app.launch()
+          app.motion.setActive(scenePhase == .active)
           updateScreen()
         }
         .onChange(of: scenePhase) { _, phase in
           app.sceneActive = phase == .active
+          // Keep sensors alive through permission prompts, stop on background.
+          if phase == .active { app.motion.setActive(true) }
+          if phase == .background { app.motion.setActive(false) }
           if phase == .background && app.server.runState == .serving {
             app.server.note(.warning, "Jetlink went to the background; the system suspends it there and the comma loses the big model. Keep Jetlink on screen.")
           }
@@ -29,10 +33,14 @@ struct JetlinkPhoneApp: App {
           updateScreen()
         }
         .onChange(of: app.settings.keepScreenOn) { updateScreen() }
+        .onChange(of: app.motion.enabled) { updateScreen() }
         .onChange(of: app.drivingMode) { updateScreen() }
         .onChange(of: app.network.addresses) { app.retryCatalogIfEmpty() }
         .onChange(of: app.server.runState) { updateScreen() }
-        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willTerminateNotification)) { _ in app.server.shutdown() }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willTerminateNotification)) { _ in
+          app.motion.setActive(false)
+          app.server.shutdown()
+        }
     }
   }
 
@@ -43,7 +51,7 @@ struct JetlinkPhoneApp: App {
   /// back, at launch too, after a crash in Driving Mode.
   private func updateScreen() {
     let active = scenePhase == .active
-    UIApplication.shared.isIdleTimerDisabled = (app.drivingMode || app.settings.keepScreenOn && app.server.runState == .serving) && active
+    UIApplication.shared.isIdleTimerDisabled = (app.motion.enabled || app.drivingMode || app.settings.keepScreenOn && app.server.runState == .serving) && active
     if app.drivingMode && active { ScreenBrightness.dim() } else { ScreenBrightness.restore() }
   }
 }

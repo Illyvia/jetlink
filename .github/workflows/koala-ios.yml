@@ -1,0 +1,26 @@
+name: Koala iOS integration
+on:
+  push:
+    branches: [codex/koala-integration]
+    paths: [ios/**, tests/koala-motion/**, .github/workflows/koala-ios.yml]
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/select-xcode
+      - run: brew install xcodegen
+      - run: make -C ios project
+      - uses: actions/upload-artifact@v4
+        with:
+          name: koala-ios-project
+          path: ios/Jetlink.xcodeproj
+      - name: Check Koala Motion wire compatibility
+        run: |
+          swiftc ios/Jetlink/Motion/WireSample.swift tests/koala-motion/main.swift -o /tmp/koala-motion-wire
+          /tmp/koala-motion-wire > /tmp/koala-motion-packets.json
+          python3 tests/koala-motion/verify.py /tmp/koala-motion-packets.json
+      - run: make -C ios typecheck

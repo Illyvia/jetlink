@@ -69,6 +69,8 @@ targets:
         UIApplicationSupportsIndirectInputEvents: true
         UIRequiredDeviceCapabilities: [arm64, metal]
         NSLocalNetworkUsageDescription: Jetlink connects to your comma over the USB cable.
+        NSMotionUsageDescription: Send accelerometer and gyroscope readings to your paired KoalaPilot over USB.
+        NSLocationWhenInUseUsageDescription: Send GPS position, speed and course to your paired KoalaPilot while Jetlink is open.
         # The browse that asks for Local Network access at launch.
         NSBonjourServices: [_jetlink._tcp]
         # A model can be copied in from the Finder or the Files app, as well

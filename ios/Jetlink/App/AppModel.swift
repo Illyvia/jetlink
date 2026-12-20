@@ -6,6 +6,7 @@ import Observation
 @MainActor
 @Observable
 final class AppModel {
+  let motion = KoalaMotion()
   let settings: PhoneSettings
   let server: PhoneServer
   let models: ModelStore

@@ -34,6 +34,10 @@
 	</array>
 	<key>NSHumanReadableCopyright</key>
 	<string>MIT License. Copyright 2026 Zeph Leggett.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Send accelerometer and gyroscope readings to your paired KoalaPilot over USB.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Send GPS position, speed and course to your paired KoalaPilot while Jetlink is open.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Jetlink connects to your comma over the USB cable.</string>
 	<key>UIApplicationSceneManifest</key>

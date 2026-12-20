@@ -29,6 +29,9 @@ struct SettingsScreen: View {
     NavigationStack(path: $path) {
       Form {
         connection
+        Section("Koala Sensors") {
+          NavigationLink("Koala Motion") { KoalaMotionSettings(motion: app.motion) }
+        }
         Section {
           Picker("Processor", selection: $settings.device) {
             Text(Processor.automatic.title).tag(Processor.automatic)
