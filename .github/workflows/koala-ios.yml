@@ -12,19 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/select-xcode
-      - name: Format integration sources
+      - name: Check integration formatting
         run: >-
-          xcrun swift-format format --configuration macos/.swift-format --in-place
+          xcrun swift-format lint --strict --configuration macos/.swift-format
           ios/Jetlink/Motion/KoalaMotion.swift ios/Jetlink/Motion/MotionStream.swift
           ios/Jetlink/Motion/WireSample.swift ios/Jetlink/App/AppModel.swift
           ios/Jetlink/App/JetlinkPhoneApp.swift ios/Jetlink/Views/Settings/SettingsScreen.swift
           tests/koala-motion/main.swift
-      - uses: actions/upload-artifact@v4
-        with:
-          name: koala-formatted-sources
-          path: |
-            ios/Jetlink/**/*.swift
-            tests/koala-motion/main.swift
       - run: brew install xcodegen
       - run: make -C ios project
       - uses: actions/upload-artifact@v4

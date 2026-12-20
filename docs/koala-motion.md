@@ -49,6 +49,12 @@ hashes are in `koala-motion-source.json`. The capture, packet authentication,
 clock exchange, GPS validity and USB framing logic are retained. Integration
 adds app lifetime management, USB settings and permissions, and removes the
 standalone stream's ownership of the global screen idle timer.
+Pairing Keychain access is main-actor isolated for Swift 6 concurrency checks.
+
+The existing KoalaPilot receiver's four USB tests and three publisher tests
+pass locally. Dedicated macOS CI checks the Swift-generated IMU, GPS and clock
+reply packets against Python's JSON/HMAC primitives, checks source formatting,
+regenerates the Xcode project and compiles/links the app for arm64 iOS 26.1.
 
 Build on macOS using `make -C ios project` followed by `make -C ios typecheck`
 or `make -C ios build`. Installing a custom signed build is required; changing
